@@ -1,0 +1,291 @@
+:root {
+    --primary-blue: #4e77f3;
+    --bg-gradient: radial-gradient(circle at top left, #f8faff, #eff3ff 50%, #f9fbff);
+    --text-dark: #1a1a1b;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 8%;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 10px 25px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #666;
+    margin: 0 15px;
+    font-size: 0.9rem;
+}
+
+.nav-links a.active {
+    color: white;
+    background: var(--primary-blue);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+.nav-pill-container {
+    position: relative;
+    z-index: 999;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    padding: 5% 8%;
+    align-items: center;
+    position: relative;
+}
+
+.hero-content h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: 6rem;
+    line-height: 0.9;
+    margin: 20px 0;
+}
+
+.badge {
+    color: var(--primary-blue);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    border: 1px solid #d0d7f1;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+.tagline {
+    font-style: italic;
+    font-size: 1.8rem;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.description {
+    max-width: 500px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* Glass Card */
+/* Find this section in your style.css and update it */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 40px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    width: 100%; /* Change from fixed 320px to 100% for responsiveness */
+    max-width: 400px; /* Limits the size on larger screens */
+    position: relative; /* Changed from absolute */
+    right: auto; /* Remove the fixed right positioning */
+    margin: 0 auto; /* Centers the card in its container */
+}
+
+.btn-blue {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(78, 119, 243, 0.3);
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid #eee;
+    padding: 15px 30px;
+    border-radius: 30px;
+    margin-left: 15px;
+}
+
+.team-card, .glass-card, .feature-item {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.4s ease,
+                background 0.4s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 30px 60px rgba(78, 119, 243, 0.1);
+    border-color: var(--primary-blue);
+}
+
+/* Make the blue "Agentic" dot pulse */
+.blue-fill {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Mission Section Styles */
+.mission-section {
+    padding: 8% 8%;
+    background: #fdfdff;
+}
+
+.display-text {
+    font-size: 4.5rem;
+    font-family: 'Sora', sans-serif;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-top: 20px;
+}
+
+.italic-blue {
+    font-style: italic;
+    color: var(--primary-blue);
+    font-weight: 400;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    margin-top: 80px;
+}
+
+.gst-tag {
+    display: inline-block;
+    border: 1px solid #e0e0e0;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    color: #999;
+    margin-top: 30px;
+}
+
+/* Feature Items */
+.feature-item {
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+
+.active-feature {
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border-color: #e0e0e0;
+}
+
+.dot-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-blue);
+    margin-top: 5px;
+}
+
+.blue-fill { background: var(--primary-blue); }
+
+/* Team Section Styles */
+.team-container {
+    text-align: center;
+    padding: 100px 8%;
+    background: #f8faff;
+}
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.team-card {
+    background: white;
+    padding: 50px 30px;
+    border-radius: 40px;
+    width: 350px;
+    border: 1px solid #eceef5;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+}
+
+.profile-circle {
+    width: 100px;
+    height: 100px;
+    background: #eee;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+}
+
+.role {
+    display: block;
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    margin: 10px 0;
+}
+
+.thin-text { font-weight: 300; }
+
+
+.team-card, .glass-card, .feature-item {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.4s ease,
+                background 0.4s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 30px 60px rgba(78, 119, 243, 0.1);
+    border-color: var(--primary-blue);
+}
+
+/* Make the blue "Agentic" dot pulse */
+.blue-fill {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-blue);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+}
